@@ -22,29 +22,37 @@ let score = 0;
 let coin = {
     x: 80,
     y: -40,
-    size: { width: 40, height: 40 },
+    size: { 
+        width: 40, 
+        height: 40
+    },
     speed: 4
 };
+
+let lives = 3; 
+let heartSprite;
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
-function setup() {
+async function setup() {
 createCanvas(600,800);
+heartSprite = await loadImage("assets/images/heart.png");
 
 obstacle1 = createObstacle(260, -50, 6);  
 obstacle2 = createObstacle(60, -150, 5);  
 obstacle3 = createObstacle(460, -100, 4);
 }
 function createObstacle(xPos, yPos, speed){
-    let obstacle = {
-        x: xPos,
-        y: yPos,
-        size: {
-            width: 80,
-            height: 80
-        },
-        speed: speed
-    }
+
+let obstacle = {
+    x: xPos,
+    y: yPos,
+    size: {
+        width: 80,
+        height: 80
+    },
+    speed: speed
+}
     return obstacle;
 }
 
@@ -53,6 +61,17 @@ function createObstacle(xPos, yPos, speed){
 */
 function draw() {
 background(200);
+
+if (lives === 0) {
+    push();
+    fill(25);
+    textSize(48);
+    textAlign(CENTER, CENTER);
+    text("You lost!", width / 2, height / 2);
+    pop();
+    return;
+}
+
 drawPlayer(player);
 lane();
 updateObstacle(obstacle1);
@@ -63,6 +82,11 @@ if (checkCollision(player, coin)) {
     score += 1;
     coin.y = -coin.size.height;
 }
+
+if (coin.y === -coin.size.height) {
+    coin.x = random([80, 280, 480]);
+}
+
 push();
 noStroke();
 fill("gold");
@@ -75,15 +99,19 @@ pop();
 
 moveObstacle(coin);
 
+if (lives >= 1) image(heartSprite, 475, 0);
+if (lives >= 2) image(heartSprite, 505, 0);
+if (lives >= 3) image(heartSprite, 535, 0);
+
 }
 
 function updateObstacle(obstacle){
 drawObstacle(obstacle);
 
- if (checkCollision(player, obstacle)) {
-        fill(25);
-        text("Hit!", 20, 30);
-    }
+if (lives > 0 && checkCollision(player, obstacle)) {
+    lives -= 1;
+    obstacle.y = -obstacle.size.height;
+}
 
 moveObstacle(obstacle);
 }
