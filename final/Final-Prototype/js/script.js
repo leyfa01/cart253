@@ -18,6 +18,13 @@ let player = {
     size: 80,
 }
 
+let score = 0;
+let coin = {
+    x: 80,
+    y: -40,
+    size: { width: 40, height: 40 },
+    speed: 4
+};
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -51,6 +58,23 @@ lane();
 updateObstacle(obstacle1);
 updateObstacle(obstacle2);
 updateObstacle(obstacle3);
+
+if (checkCollision(player, coin)) {
+    score += 1;
+    coin.y = -coin.size.height;
+}
+push();
+noStroke();
+fill("gold");
+circle(coin.x + 20, coin.y + 20, coin.size.width);
+
+fill(25);
+textSize(50);
+text(score, 285, 100);
+pop();
+
+moveObstacle(coin);
+
 }
 
 function updateObstacle(obstacle){
