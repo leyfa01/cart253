@@ -31,12 +31,16 @@ let coin = {
 
 let lives = 3; 
 let heartSprite;
+let secondsLeft = 15;
+let timer;
+let finish = -20;
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
 async function setup() {
 createCanvas(600,800);
 heartSprite = await loadImage("assets/images/heart.png");
+timer = setInterval(countDown, 1000);
 
 obstacle1 = createObstacle(260, -50, 6);  
 obstacle2 = createObstacle(60, -150, 5);  
@@ -62,6 +66,15 @@ let obstacle = {
 function draw() {
 background(200);
 
+if (finish >= player.y) {
+    push();
+    fill(25);
+    textSize(48);
+    textAlign(CENTER, CENTER);
+    text("You win!", width / 2, height / 2);
+    pop();
+    return;
+}
 if (lives === 0) {
     push();
     fill(25);
@@ -102,6 +115,17 @@ moveObstacle(coin);
 if (lives >= 1) image(heartSprite, 475, 0);
 if (lives >= 2) image(heartSprite, 505, 0);
 if (lives >= 3) image(heartSprite, 535, 0);
+
+
+if (secondsLeft === 0) {
+    finish += 6;
+
+    push();
+    stroke("white");
+    strokeWeight(8);
+    line(0, finish, width, finish);
+    pop();
+}
 
 }
 
@@ -170,4 +194,12 @@ function checkCollision(player, obstacle){
         return true;
     }
     return false;
+}
+
+function countDown(){
+    secondsLeft -= 1;
+
+    if(secondsLeft === 0 ){
+        clearInterval(timer);
+    }
 }
