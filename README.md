@@ -207,3 +207,15 @@
 [Cookie Defender](https://leyfa01.github.io/cart253/topics/prototypes/arrays/arrays-prototype-3/)
 
 [Cookie Defender Repositary](https://github.com/leyfa01/cart253/tree/main/topics/prototypes/arrays/arrays-prototype-3/)
+
+## Final Project
+
+[Reflective Journal](./journal)
+
+### Name of Prototype
+
+![Screenshot of prototype]()
+
+[View online](https://leyfa01.github.io/cart253/final/Final-Prototype/)
+
+[View code](https://github.com/leyfa01/cart253/tree/main/final/Final-Prototype)

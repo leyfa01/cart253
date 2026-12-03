@@ -103,3 +103,21 @@ I hope someone playing my prototypes can see how a simple list can become a whol
 <img src="images/arrays-prototype-1.png" alt="screenshot" width="200">
 <img src="images/arrays-prototype-2.png" alt="screenshot" width="200">
 <img src="images/arrays-prototype-3.png" alt="screenshot" width="200">
+
+### Final Prototype Week 1 - 28/11/2026
+
+It took me a while to start my final project because I wasn’t sure what I wanted to make. I liked the runner idea, but I kept wondering if it was enough for one final prototype or if I needed to add more. I decided to go with the idea and see how far I could take it as one prototype.
+
+I started by setting up three lanes so the player could move left and right to dodge obstacles, collect coins, and reach a finish line. I had an idea of what I wanted the character to look like, but I started with a square so I could work on the movement first. My first version was just two lines and a square at the bottom of the screen. It looked pretty empty, but I could already use A and D to switch lanes. That was the first thing I wanted to get right because it’s the main thing the player does throughout the game.
+
+<img src="images/final-prototype-1.png" alt="screenshot" width="200">
+
+I added three falling obstacles using the same function and gave each one a different starting position and speed. When an obstacle goes off the bottom of the screen, it goes back to the top. I then added a collision check that looks for an overlap between the player and an obstacle in both directions, horizontally and vertically. At first, I displayed “Hit!” to make sure the check worked. Once it did, I replaced the message with hearts. Now, when the player gets hit, they lose one heart and the obstacle goes back to the top right away. That keeps the same collision from taking more than one heart. When the player runs out of hearts, the game shows “You lost!”
+
+I used the same collision check for the coin. When the player collects it, the score goes up by one and the coin goes back to the top. At first, it always came down the left lane because I was only changing its y position. I made it pick a random lane each time it goes back to the top. Now the player has a reason to switch lanes even when they’re already in a safe spot.
+
+I ended the week by adding a finish line. I used setInterval() to count down from 15 seconds. At first, I thought stopping the timer would stop the game, but the obstacles kept moving because draw() was still running. I used the timer to decide when to show the line and draw() to move it down the screen. When the line reaches the player, the game shows “You win!”
+
+For the next version, I want to replace the square with a character sprite and work on how the game looks. I might change the colors or try different shapes for the obstacles so they stand out more. Right now, the game looks pretty plain, so I want to see what kind of style I can give it.
+
+<img src="images/final-prototype-2.png" alt="screenshot" width="200">
