@@ -15,6 +15,7 @@ This bit should attribute any code, assets or other elements used taken from oth
 > - This project uses [p5.js](https://p5js.org).
 > - The heart image is from itch.io: (https://xxashuraxx.itch.io/heart)
 > - The sprite of the player is from itch.io: (https://happyhustle.itch.io/modern-rooms-people)
+> - The image of the three obstacles are from itch.io: (https://haconiq.itch.io/free-pixel-art-pack-5)
 
 ## License
 

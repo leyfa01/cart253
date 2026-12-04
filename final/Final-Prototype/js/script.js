@@ -18,6 +18,7 @@ let player = {
     size: 80,
 }
 let playerFrames = [];
+let obstacleSprites = [];
 let frameNumber = 0;
 let drawCount = 0;
 
@@ -48,11 +49,16 @@ for (let i = 0; i < 8; i++) {
     let frame = await loadImage(fileName);
     playerFrames.push(frame);
 }
-timer = setInterval(countDown, 1000);
-
+obstacleSprites = [
+    await loadImage("assets/images/traffic_cone.png"),
+    await loadImage("assets/images/tire.png"),
+    await loadImage("assets/images/traffic_light.png")
+];
 obstacle1 = createObstacle(260, -50, 6);  
 obstacle2 = createObstacle(60, -150, 5);  
 obstacle3 = createObstacle(460, -100, 4);
+
+timer = setInterval(countDown, 1000);
 }
 function createObstacle(xPos, yPos, speed){
 
@@ -63,7 +69,8 @@ let obstacle = {
         width: 80,
         height: 80
     },
-    speed: speed
+    speed: speed,
+    sprite: random(obstacleSprites)
 }
     return obstacle;
 }
@@ -137,15 +144,15 @@ if (secondsLeft === 0) {
 
 }
 
-function updateObstacle(obstacle){
-drawObstacle(obstacle);
+function updateObstacle(obstacle) {
+    drawObstacle(obstacle);
 
-if (lives > 0 && checkCollision(player, obstacle)) {
-    lives -= 1;
-    obstacle.y = -obstacle.size.height;
-}
+    if (lives > 0 && checkCollision(player, obstacle)) {
+        lives -= 1;
+        resetObstacle(obstacle);
+    }
 
-moveObstacle(obstacle);
+    moveObstacle(obstacle);
 }
 
 function lane(){
@@ -188,21 +195,33 @@ function keyPressed() {
     player.x = constrain(player.x, 60, 460);
 }
 
-function moveObstacle(obstacle){
+function moveObstacle(obstacle) {
     obstacle.y += obstacle.speed;
 
-  if (obstacle.y > height) {
-    obstacle.y = -obstacle.size.height;
-  }
+    if (obstacle.y > height) {
+        resetObstacle(obstacle);
+    }
 }
 
-function drawObstacle(obstacle){
-    push();
-    noStroke();
-    fill(200,20,300);
-    rect(obstacle.x,obstacle.y,obstacle.size.width,obstacle.size.height);
-    pop();
+function resetObstacle(obstacle) {
+    obstacle.y = -obstacle.size.height;
+
+    if (obstacle.sprite) {
+        obstacle.sprite = random(obstacleSprites);
+    }
 }
+function drawObstacle(obstacle) {
+    let sprite = obstacle.sprite;
+
+    image(
+        sprite,
+        obstacle.x, obstacle.y,
+        obstacle.size.width, obstacle.size.height,
+        0, 0, sprite.width, sprite.height,
+        CONTAIN
+    );
+}
+
 
 function checkCollision(player, obstacle){
       if(
