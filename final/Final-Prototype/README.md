@@ -13,7 +13,8 @@ This description should help the reader understand what the program is, anything
 This bit should attribute any code, assets or other elements used taken from other sources. For example:
 
 > - This project uses [p5.js](https://p5js.org).
-> - The heart image is from itch.io (https://xxashuraxx.itch.io/heart)
+> - The heart image is from itch.io: (https://xxashuraxx.itch.io/heart)
+> - The sprite of the player is from itch.io: (https://happyhustle.itch.io/modern-rooms-people)
 
 ## License
 

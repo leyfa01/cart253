@@ -17,6 +17,9 @@ let player = {
     y: 700,
     size: 80,
 }
+let playerFrames = [];
+let frameNumber = 0;
+let drawCount = 0;
 
 let score = 0;
 let coin = {
@@ -40,6 +43,11 @@ let finish = -20;
 async function setup() {
 createCanvas(600,800);
 heartSprite = await loadImage("assets/images/heart.png");
+for (let i = 0; i < 8; i++) {
+    let fileName = "assets/images/frame" + i + ".png";
+    let frame = await loadImage(fileName);
+    playerFrames.push(frame);
+}
 timer = setInterval(countDown, 1000);
 
 obstacle1 = createObstacle(260, -50, 6);  
@@ -150,21 +158,33 @@ function lane(){
     pop();
 
 }
-function drawPlayer(player){
-    push();
-    noStroke();
-    fill(25,26,20);
-    rect(player.x,player.y,player.size, player.size);
-    pop();
+function drawPlayer(player) {
+    let currentFrame = playerFrames[frameNumber];
+
+    image(
+        currentFrame,
+        player.x, player.y, player.size, player.size,
+        12, 12, 40, 40
+    );
+    drawCount += 1;
+    if (drawCount === 6) {
+        drawCount = 0;
+        frameNumber += 1;
+
+        if (frameNumber === playerFrames.length) {
+            frameNumber = 0;
+        }
+    }
 }
 
-function keyPressed(){
-    if (keyCode === 68){
-        player.x += 200
+
+function keyPressed() {
+    if (keyCode === 68) { // D
+        player.x += 200;
+    } else if (keyCode === 65) { // A
+        player.x -= 200;
     }
-    else if(keyCode === 65){
-        player.x -= 200
-    }
+
     player.x = constrain(player.x, 60, 460);
 }
 
