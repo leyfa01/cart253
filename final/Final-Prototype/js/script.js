@@ -100,8 +100,9 @@ if (lives === 0) {
     return;
 }
 
-drawPlayer(player);
 lane();
+drawPlayer(player);
+
 updateObstacle(obstacle1);
 updateObstacle(obstacle2);
 updateObstacle(obstacle3);
@@ -155,15 +156,31 @@ function updateObstacle(obstacle) {
     moveObstacle(obstacle);
 }
 
-function lane(){
+function lane() {
     const laneWidth = width / 3;
-    push();
-    stroke(150);
-    strokeWeight(2);
-    line(laneWidth, 0, laneWidth, height);
-    line(2 * laneWidth, 0, 2 * laneWidth, height);
-    pop();
 
+    push();
+    noStroke();
+
+    // Asphalt
+    fill("#797b7f");
+    rect(0, 0, width, height);
+
+    // Grass
+    fill("#38a83c");
+    rect(0, 0, 24, height);
+    rect(width - 24, 0, 24, height);
+
+    // Dashed lane 
+    stroke("#f9f9f8");
+    strokeWeight(4);
+
+    for (let y = 0; y < height; y += 65) {
+        line(laneWidth, y, laneWidth, y + 35);
+        line(2 * laneWidth, y, 2 * laneWidth, y + 35);
+    }
+
+    pop();
 }
 function drawPlayer(player) {
     let currentFrame = playerFrames[frameNumber];
