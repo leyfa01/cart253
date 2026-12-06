@@ -33,6 +33,15 @@ let coin = {
     speed: 4
 };
 
+let medkitSprite;
+
+let medkit = {
+    x: 270,
+    y: -600,
+    size: { width: 60, height: 60 },
+    speed: 4
+};
+
 let lives = 3; 
 let heartSprite;
 let roadY = -65;
@@ -45,6 +54,7 @@ let startTime = 0;
 async function setup() {
 createCanvas(600,800);
 heartSprite = await loadImage("assets/images/heart.png");
+medkitSprite = await loadImage("assets/images/medkit.png");
 for (let i = 0; i < 8; i++) {
     let fileName = "assets/images/frame" + i + ".png";
     let frame = await loadImage(fileName);
@@ -83,15 +93,27 @@ function draw() {
 background(200);
 
 if (!gameStarted) {
-    push();
-    fill(25);
+     push();
+    background("#E5F5DD");
+    noStroke();
     textAlign(CENTER, CENTER);
 
-    textSize(32);
-    text("Press Space to Start", width / 2, height / 2);
+    fill("#245C43");
+    textFont("Georgia");
+    textSize(48);
+    text("Ready, Set, Run!", width / 2, 160);
 
-    textSize(20);
-    text("Use A and D to switch lanes", width / 2, height / 2 + 45);
+    textSize(22);
+    text("Grab coins and dodge obstacles!", width / 2, 330);
+    text("Use A and D to switch lanes", width / 2, 370);
+    text("Pick up a medkit to get a heart back", width / 2, 410);
+    text("How long can you keep running?", width / 2, 470);
+
+    fill("#245C43");
+    textWeight(900);
+    textFont("Georgia");
+    textSize(30);
+    text("Press SPACE to start", width / 2, 565);
 
     pop();
     return;
@@ -100,10 +122,28 @@ if (!gameStarted) {
 
 if (lives === 0) {
     push();
-    fill(25);
-    textSize(48);
+    background("#FFE8D6");
+    noStroke();
     textAlign(CENTER, CENTER);
-    text("You lost!", width / 2, height / 2);
+
+    push();
+    fill("#6B3524");
+    textWeight(900);
+    textFont("Georgia");
+    textSize(48);
+    text("Nice run!", width / 2, 250);
+    pop();
+
+    fill("#6B3524");
+    textSize(20);
+    text("Coins collected", width / 2, 370);
+
+    textSize(36);
+    text(score, width / 2, 407);
+
+    textSize(18);
+    text("Press SPACE to play again", width / 2, 480);
+
     pop();
     return;
 }
@@ -149,6 +189,7 @@ text(score, 285, 100);
 pop();
 
 moveObstacle(coin);
+updateMedkit();
 
 if (lives >= 1) image(heartSprite, 475, 0);
 if (lives >= 2) image(heartSprite, 505, 0);
@@ -167,6 +208,34 @@ function updateObstacle(obstacle) {
     }
 
     moveObstacle(obstacle);
+}
+
+function updateMedkit() {
+    medkit.y += medkit.speed;
+
+    const medkitArea = {
+        x: medkit.x,
+        y: medkit.y,
+        size: medkit.size.width
+    };
+
+    const blocked =
+        checkCollision(medkitArea, obstacle1) ||
+        checkCollision(medkitArea, obstacle2) ||
+        checkCollision(medkitArea, obstacle3);
+
+    const collected = !blocked && lives > 0 && checkCollision(player, medkit);
+
+    if (collected && lives < 3) {
+        lives += 1;
+    }
+
+    if (blocked || collected || medkit.y > height) {
+        medkit.x = random([70, 270, 470]);
+        medkit.y = -600;
+    }
+
+    image(medkitSprite, medkit.x, medkit.y, medkit.size.width, medkit.size.height);
 }
 
 function lane() {
@@ -221,7 +290,14 @@ function drawPlayer(player) {
 
 
 function keyPressed() {
+    if (lives === 0) {
+        if (keyCode === 32) { // Space
+            restartGame();
+            return false;
+        }
 
+    return;
+}
     if (!gameStarted) {
         if (keyCode === 32) { // Space
             gameStarted = true;
@@ -280,4 +356,25 @@ function checkCollision(player, obstacle){
         return true;
     }
     return false;
+}
+
+function restartGame() {
+    lives = 3;
+    score = 0;
+    player.x = 260;
+
+    coin.x = 80;
+    coin.y = -coin.size.height;
+
+    medkit.x = 270;
+    medkit.y = -600;
+
+    obstacle1 = createObstacle(260, -50, 6);
+    obstacle2 = createObstacle(60, -150, 5);
+    obstacle3 = createObstacle(460, -100, 4);
+
+    roadY = -65;
+    frameNumber = 0;
+    drawCount = 0;
+    startTime = millis();
 }
