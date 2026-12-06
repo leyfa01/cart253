@@ -92,8 +92,37 @@ let obstacle = {
 function draw() {
 background(200);
 
-if (!gameStarted) {
-     push();
+  if (!gameStarted) {
+        drawStartScreen();
+        return;
+    }
+
+    if (lives === 0) {
+        drawGameOverScreen();
+        return;
+    }
+
+lane();
+drawPlayer(player);
+
+updateObstacle(obstacle1);
+updateObstacle(obstacle2);
+updateObstacle(obstacle3);
+
+updateCoin();
+drawScore();
+updateMedkit();
+
+if (lives >= 1) image(heartSprite, 475, 0);
+if (lives >= 2) image(heartSprite, 505, 0);
+if (lives >= 3) image(heartSprite, 535, 0);
+
+
+
+}
+
+function drawStartScreen() {
+    push();
     background("#E5F5DD");
     noStroke();
     textAlign(CENTER, CENTER);
@@ -116,11 +145,8 @@ if (!gameStarted) {
     text("Press SPACE to start", width / 2, 565);
 
     pop();
-    return;
 }
-
-
-if (lives === 0) {
+function drawGameOverScreen() {
     push();
     background("#FFE8D6");
     noStroke();
@@ -145,60 +171,49 @@ if (lives === 0) {
     text("Press SPACE to play again", width / 2, 480);
 
     pop();
-    return;
 }
 
-lane();
-drawPlayer(player);
+function updateCoin() {
+    const coinArea = {
+        x: coin.x,
+        y: coin.y,
+        size: coin.size.width
+    };
 
-updateObstacle(obstacle1);
-updateObstacle(obstacle2);
-updateObstacle(obstacle3);
+    if (
+        checkCollision(coinArea, obstacle1) ||
+        checkCollision(coinArea, obstacle2) ||
+        checkCollision(coinArea, obstacle3)
+    ) {
+        coin.y = -coin.size.height;
+    }
 
-const coinArea = {
-    x: coin.x,
-    y: coin.y,
-    size: coin.size.width
-};
+    if (checkCollision(player, coin)) {
+        score += 1;
+        coin.y = -coin.size.height;
+    }
 
-if (
-    checkCollision(coinArea, obstacle1) ||
-    checkCollision(coinArea, obstacle2) ||
-    checkCollision(coinArea, obstacle3)
-) {
-    coin.y = -coin.size.height;
+    if (coin.y === -coin.size.height) {
+        coin.x = random([80, 280, 480]);
+    }
+
+    push();
+    noStroke();
+    fill("gold");
+    circle(coin.x + 20, coin.y + 20, coin.size.width);
+    pop();
+
+    moveObstacle(coin);
 }
 
-if (checkCollision(player, coin)) {
-    score += 1;
-    coin.y = -coin.size.height;
+function drawScore() {
+    push();
+    noStroke();
+    fill(25);
+    textSize(50);
+    text(score, 285, 100);
+    pop();
 }
-
-if (coin.y === -coin.size.height) {
-    coin.x = random([80, 280, 480]);
-}
-
-push();
-noStroke();
-fill("gold");
-circle(coin.x + 20, coin.y + 20, coin.size.width);
-
-fill(25);
-textSize(50);
-text(score, 285, 100);
-pop();
-
-moveObstacle(coin);
-updateMedkit();
-
-if (lives >= 1) image(heartSprite, 475, 0);
-if (lives >= 2) image(heartSprite, 505, 0);
-if (lives >= 3) image(heartSprite, 535, 0);
-
-
-
-}
-
 function updateObstacle(obstacle) {
     drawObstacle(obstacle);
 
