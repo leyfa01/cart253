@@ -212,9 +212,9 @@
 
 [Reflective Journal](./journal)
 
-### Name of Prototype
+### Ready, Set, Run!
 
-![Screenshot of prototype]()
+![Screenshot of the final prototype]()
 
 [View online](https://leyfa01.github.io/cart253/final/Final-Prototype/)
 
