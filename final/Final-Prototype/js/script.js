@@ -37,6 +37,7 @@ let lives = 3;
 let heartSprite;
 let roadY = -65;
 let gameStarted = false;
+let startTime = 0;
 
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
@@ -113,6 +114,20 @@ drawPlayer(player);
 updateObstacle(obstacle1);
 updateObstacle(obstacle2);
 updateObstacle(obstacle3);
+
+const coinArea = {
+    x: coin.x,
+    y: coin.y,
+    size: coin.size.width
+};
+
+if (
+    checkCollision(coinArea, obstacle1) ||
+    checkCollision(coinArea, obstacle2) ||
+    checkCollision(coinArea, obstacle3)
+) {
+    coin.y = -coin.size.height;
+}
 
 if (checkCollision(player, coin)) {
     score += 1;
@@ -210,13 +225,13 @@ function keyPressed() {
     if (!gameStarted) {
         if (keyCode === 32) { // Space
             gameStarted = true;
+            startTime = millis();
             return false;
         }
 
         return;
     }
     
-
     if (keyCode === 68) { // D
         player.x += 200;
     } else if (keyCode === 65) { // A
@@ -227,7 +242,8 @@ function keyPressed() {
 }
 
 function moveObstacle(obstacle) {
-    obstacle.y += obstacle.speed;
+    let extraSpeed = floor((millis() - startTime) / 10000);
+    obstacle.y += obstacle.speed + extraSpeed;
 
     if (obstacle.y > height) {
         resetObstacle(obstacle);
