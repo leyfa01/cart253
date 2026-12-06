@@ -35,9 +35,9 @@ let coin = {
 
 let lives = 3; 
 let heartSprite;
-let secondsLeft = 15;
-let timer;
-let finish = -20;
+let roadY = -65;
+let gameStarted = false;
+
 /**
  * OH LOOK I DIDN'T DESCRIBE SETUP!!
 */
@@ -58,7 +58,7 @@ obstacle1 = createObstacle(260, -50, 6);
 obstacle2 = createObstacle(60, -150, 5);  
 obstacle3 = createObstacle(460, -100, 4);
 
-timer = setInterval(countDown, 1000);
+
 }
 function createObstacle(xPos, yPos, speed){
 
@@ -81,15 +81,22 @@ let obstacle = {
 function draw() {
 background(200);
 
-if (finish >= player.y) {
+if (!gameStarted) {
     push();
     fill(25);
-    textSize(48);
     textAlign(CENTER, CENTER);
-    text("You win!", width / 2, height / 2);
+
+    textSize(32);
+    text("Press Space to Start", width / 2, height / 2);
+
+    textSize(20);
+    text("Use A and D to switch lanes", width / 2, height / 2 + 45);
+
     pop();
     return;
 }
+
+
 if (lives === 0) {
     push();
     fill(25);
@@ -133,15 +140,6 @@ if (lives >= 2) image(heartSprite, 505, 0);
 if (lives >= 3) image(heartSprite, 535, 0);
 
 
-if (secondsLeft === 0) {
-    finish += 6;
-
-    push();
-    stroke("white");
-    strokeWeight(8);
-    line(0, finish, width, finish);
-    pop();
-}
 
 }
 
@@ -171,16 +169,21 @@ function lane() {
     rect(0, 0, 24, height);
     rect(width - 24, 0, 24, height);
 
-    // Dashed lane 
     stroke("#f9f9f8");
     strokeWeight(4);
 
-    for (let y = 0; y < height; y += 65) {
+    for (let y = roadY; y < height; y += 65) {
         line(laneWidth, y, laneWidth, y + 35);
         line(2 * laneWidth, y, 2 * laneWidth, y + 35);
     }
 
     pop();
+
+    roadY += 3;
+
+    if (roadY >= 0) {
+        roadY -= 65;
+    }
 }
 function drawPlayer(player) {
     let currentFrame = playerFrames[frameNumber];
@@ -203,6 +206,17 @@ function drawPlayer(player) {
 
 
 function keyPressed() {
+
+    if (!gameStarted) {
+        if (keyCode === 32) { // Space
+            gameStarted = true;
+            return false;
+        }
+
+        return;
+    }
+    
+
     if (keyCode === 68) { // D
         player.x += 200;
     } else if (keyCode === 65) { // A
@@ -250,12 +264,4 @@ function checkCollision(player, obstacle){
         return true;
     }
     return false;
-}
-
-function countDown(){
-    secondsLeft -= 1;
-
-    if(secondsLeft === 0 ){
-        clearInterval(timer);
-    }
 }
