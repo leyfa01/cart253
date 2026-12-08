@@ -214,7 +214,9 @@
 
 ### Ready, Set, Run!
 
-![Screenshot of the final prototype]()
+<div>
+<img src="images/Final-Prototype.png" alt="screenshot" width="200">
+</div>
 
 [View online](https://leyfa01.github.io/cart253/final/Final-Prototype/)
 

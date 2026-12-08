@@ -121,3 +121,18 @@ I ended the week by adding a finish line. I used setInterval() to count down fro
 For the next version, I want to replace the square with a character sprite and work on how the game looks. I might change the colors or try different shapes for the obstacles so they stand out more. Right now, the game looks pretty plain, so I want to see what kind of style I can give it.
 
 <img src="images/final-prototype-2.png" alt="screenshot" width="200">
+
+### Final Prototype Week 2 - 06/12/2026
+
+This week, I replaced the square with a character sprite. I started by drawing one image to check the size and position. Then I loaded all eight images into an array.I watched a video that showed how to make a sprite look like it’s moving by displaying separate images in order. I used the same idea for my character and added a counter so each image stays on screen for six draws. After the last image, the animation goes back to the first one and keeps playing, even when the player stays in the same lane.
+[Sprite animation video](https://www.youtube.com/watch?v=sMsRc0QTaG8&list=PLsGCUnpinsDnejs6Jx8cF2qauZaj3JMxu&index=5)
+
+I also replaced the obstacle squares with images of a traffic cone, a tire, and a traffic light. I made the game choose an image at random whenever an obstacle goes back to the top. The traffic light is taller and narrower than the other images, so putting it in the same square made it look stretched at first. I changed how the images fit so they could keep their shape. I also made the background look like a road with grass on both sides and dashed white lines. I moved the dashes down a little each frame to give the feeling that the player is moving forward. I slowed the lines down because they looked too fast at first.
+
+<img src="images/Final-Prototype.png" alt="screenshot" width="200">
+
+I changed my mind about the finish line from Week 1. I wanted the player to see how long they could keep going, so I removed the finish line and made the game end when they run out of hearts. The obstacles and coins move a little faster every ten seconds. At the start, the player has time to see which lane an obstacle is in and move out of the way. Later in the run, there’s less time to decide if it’s worth switching lanes to get a coin.
+
+I added a medkit so the player has a chance to get a heart back. I reused the collision check from Week 1 for that. I also noticed that a coin could show up inside an obstacle. It looked like the game was asking the player to go for something they couldn’t reach safely. I made the coin and medkit go back above the screen if they overlap an obstacle. That made me think more about where the items appear, because even a small overlap can make it harder to see what the player can pick up.
+
+I added a start screen that explains the controls and what the player can collect. At the end of the run, the game shows how many coins they collected. The player can press Space to try again, so I made a function that resets the hearts, the score, and the player’s position. I also moved the start screen, game-over screen, and coin code into their own functions. When I look at draw() now, it’s easier to see the order in which things happen during the game. The start and end screens made it feel more like a game I could hand to someone and let them try on their own.
