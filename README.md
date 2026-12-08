@@ -210,7 +210,7 @@
 
 ## Final Project
 
-[Reflective Journal](./journal)
+[Reflective Journal](journal.md)
 
 ### Ready, Set, Run!
 
