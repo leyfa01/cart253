@@ -148,6 +148,8 @@
 
 [Growing Circle Repositary](https://github.com/leyfa01/cart253/tree/main/topics/prototypes/events/events-prototype-3/)
 
+## Functions assignement
+
 ### Catch the Orbs!
 
 <div>
@@ -177,6 +179,8 @@
 [Red Light, Green Light](https://leyfa01.github.io/cart253/topics/prototypes/functions/functions-prototype-3/)
 
 [Red Light, Green Light Repositary](https://github.com/leyfa01/cart253/tree/main/topics/prototypes/functions/functions-prototype-3/)
+
+## Arrays assignement
 
 ### Plant & Bloom
 
